@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Notebook Spiderman</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Comic Sans MS';
+      background-color: #fefefe;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portada {
+      width: 400px;
+      height: 600px;
+      background: repeating-linear-gradient(0deg,
+          #d4ecff,
+          #d4ecff 30px,
+          #ffffff 30px,
+          #ffffff 60px);
+      border: 10px solid #c62828;
+      border-left: 60px solid #1565c0;
+      border-radius: 20px;
+      position: relative;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+      padding: 20px;
+      cursor: pointer;
+    }
+
+    .titulo {
+      font-size: 2.5em;
+      color: #d32f2f;
+      font-weight: bold;
+      text-align: center;
+      letter-spacing: 4px;
+      margin-top: 10px;
+    }
+
+    .titulo span {
+      display: inline-block;
+      background-color: #90caf9;
+      border-radius: 10px;
+      padding: 5px 10px;
+      margin: 0 3px;
+      transform: rotate(-5deg);
+    }
+
+    .imagen {
+      width: 120px;
+      margin: 15px auto;
+      display: block;
+    }
+
+    .etiqueta {
+      width: 80%;
+      height: 50px;
+      margin: 20px auto;
+      border: 2px solid #1565c0;
+      border-radius: 10px;
+      background-color: white;
+      line-height: 50px;
+      font-size: 1.1em;
+      color: #c62828;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .decoracion {
+      position: absolute;
+      font-size: 2em;
+    }
+
+    .corazon {
+      color: #d32f2f;
+    }
+
+    .estrella {
+      color: #1565c0;
+    }
+
+    .inferior {
+      position: absolute;
+      bottom: 20px;
+      right: 30px;
+      font-size: 0.9em;
+      color: #444;
+    }
+
+    #paginaInterior {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: #ffffff;
+      z-index: 10;
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .cuaderno-abierto {
+      display: flex;
+      width: 800px;
+      height: 600px;
+      box-shadow: 0px 20px 30px rgba(0, 0, 0, 0.4);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .hoja {
+      width: 400px;
+      height: 600px;
+      background: repeating-linear-gradient(to bottom,
+          #fff,
+          #fff 25px,
+          #e3f2fd 25px,
+          #e3f2fd 26px);
+      border-left: 8px solid #1565c0;
+      border-right: 8px solid #c62828;
+      padding: 30px;
+      font-size: 1em;
+      color: #333;
+      overflow-y: auto;
+    }
+
+    .hoja h2 {
+      color: #c62828;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .cerrar {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      background-color: white;
+      color: #c62828;
+      border: 2px solid #1565c0;
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-size: 1em;
+      cursor: pointer;
+      z-index: 20;
+    }
+
+    @media (max-width: 850px) {
+      .cuaderno-abierto {
+        flex-direction: column;
+        width: 90%;
+        height: auto;
+      }
+
+      .hoja {
+        width: 100%;
+        height: 400px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="portada" id="portada" onclick="abrirCuaderno()">
+    <div class="titulo">
+      <span>N</span><span>O</span><span>T</span><span>E</span> BOOK
+    </div>
+    <!-- Imagen Spiderman 1 -->
+    <img class="imagen" src="img/png-clipart-spider-man-in-television-cartoon-friendly-neighborhood-spider-man-superhero-spider-man-comics-heroes-thumbnail-removebg-preview.png" alt="Spiderman 1">
+    <div class="etiqueta">DEDICADO A ALEX</div>
+    <!-- Imagen Spiderman 2 -->
+    <img class="imagen" src="img/png-clipart-spider-man-in-television-cartoon-friendly-neighborhood-spider-man-superhero-spider-man-comics-heroes-thumbnail-removebg-preview.png" alt="Spiderman 2">
+    <div class="decoracion corazon" style="top: 20px; left: 80px;">🕷</div>
+    <div class="decoracion estrella" style="top: 50px; right: 50px;">★</div>
+    <div class="decoracion estrella" style="bottom: 80px; left: 40px;">★</div>
+    <div class="decoracion corazon" style="bottom: 60px; right: 80px;">🕸</div>
+    <div class="inferior">hecho por Dani</div>
+  </div>
+
+  <div id="paginaInterior">
+    <button class="cerrar" onclick="cerrarCuaderno()">✦ Cerrar</button>
+    <div class="cuaderno-abierto">
+      <div class="hoja">
+        <h2>✧ Lo que siento...✧</h2>
+        <p>Te hice esto porque siento que últimamente no hemos estado del todo bien, y cuando lo vi en TikTok me dieron ganas de hacerlo para ti. Lo personalicé con Spiderman porque sé que te gusta.
+
+A veces siento que hay algo extraño entre nosotros, pero quiero que sepas que no hay un solo día en el que no piense en ti o me pregunte cómo estás. Espero de corazón que te encuentres bien, que todo en tu vida esté llendo de la mejor manera. Sé que has tenido algunos dolores en tu cuerpo y, aunque no soy una persona muy religiosa, le pido a Dios por ti y por tu salud.
+
+Te hice este pequeño detalle para que recuerdes que siempre hay cosas que me hacen pensar en ti. Aunque parezca algo sencillo, como este mini código, lo hice para que te sientas especial, porque para mí lo eres. Me tomo el tiempo de hacerte estas cositas con mucho cariño, y espero de verdad que te gusten. Créeme cuando te digo que todo lo hago con amor para ti.</p>
+      </div>
+      <div class="hoja">
+        <h2>✧ ¡Te amo! ✧</h2>
+        <p>Creo que pronto te irás de viaje, o al menos eso entendí por lo que vi en tus notas de Instagram. De verdad espero que te vaya muy bien, que disfrutes y que todo te salga de la mejor manera.
+
+También quería aprovechar para disculparme… siento que no siempre me he portado de la mejor manera contigo, que a veces me enojo por cosas que no tienen nada que ver, y no es justo. Espero que puedas perdonarme.
+
+Ojalá este pequeño detalle logre sacarte una sonrisa, o al menos que notes que lo intenté jajaja. A veces me pregunto si te cansarás de estas bobadas que te hago, pero la verdad es que me salen del corazón. Espero no molestarte con todo esto ❤️</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function abrirCuaderno() {
+      document.getElementById('portada').style.display = 'none';
+      document.getElementById('paginaInterior').style.display = 'flex';
+    }
+    function cerrarCuaderno() {
+      document.getElementById('paginaInterior').style.display = 'none';
+      document.getElementById('portada').style.display = 'block';
+    }
+  </script>
+</body>
+
+</html>
